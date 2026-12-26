@@ -2,17 +2,17 @@
 
 "Things made slowly, for everyday living." A sample e-commerce website for a handmade home-living shop in Bengaluru, built to show small businesses what a complete online shop can look like: a customer storefront plus a private admin panel, with a real backend saving products, orders and stock. This is the GitHub-ready code version of the original Aaranya Living demo website, with the same design, catalogue, prices and features.
 
-**Live demo:** [LIVE DEMO LINK — add after deployment]
+**Live demo:** https://aaranya-living-shop.onrender.com
 
 > **Sample/demo notice:** Aaranya Living is a fictional sample shop. Product names, prices and photos are examples. Checkout is a demo — it saves a demo order and updates stock, but no real payment is taken and nothing is delivered.
 
-## Screenshots
+## Results / Screenshots
 
-<!-- Add screenshots here after deployment, for example:
-![Storefront](screenshots/storefront.png)
-![Admin panel](screenshots/admin.png)
--->
-_Screenshots to be added._
+![Homepage](results/01-homepage-hero.png)
+![Products](results/02-products.png)
+![Cart](results/03-cart.png)
+![Checkout](results/04-checkout.png)
+![Admin panel](results/05-admin.png)
 
 ## Features
 
@@ -41,8 +41,8 @@ _Screenshots to be added._
 
 - Frontend: HTML, CSS, JavaScript (no framework)
 - Backend: Node.js + Express
-- Database: JSON file (`data/db.json`, created from `data/seed.json` on first run)
-- Photos: free-license stock photos — see `public/images/CREDITS.md`
+- Database: JSON file (`backend/data/db.json`, created from `backend/data/seed.json` on first run)
+- Photos: free-license stock photos — see `frontend/images/CREDITS.md`
 
 ## Run locally
 
@@ -54,11 +54,17 @@ cd <repo-folder>
 npm install
 npm start
 ```
-
-Then open http://localhost:3000
-
-Admin login for local demo: password `change-me` (the default). To use your own:
-
+├── frontend/          # HTML, CSS, JavaScript, images
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   └── images/
+├── backend/           # Node.js + Express server and APIs
+│   ├── server.js
+│   └── data/seed.json
+├── results/           # Screenshots of homepage, products, cart, checkout, admin
+├── package.json
+└── README.md
 ```bash
 ADMIN_PASSWORD=your-strong-password npm start
 ```
@@ -69,7 +75,7 @@ On Windows PowerShell:
 $env:ADMIN_PASSWORD="your-strong-password"; npm start
 ```
 
-To reset the demo data back to the clean sample catalogue, stop the server and delete `data/db.json`. It will be recreated from `data/seed.json` on the next start.
+To reset the demo data back to the clean sample catalogue, stop the server and delete `backend/data/db.json`. It will be recreated from `backend/data/seed.json` on the next start.
 
 ## Admin usage
 
