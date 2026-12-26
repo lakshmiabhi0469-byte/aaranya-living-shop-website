@@ -6,119 +6,81 @@
 
 > **Sample/demo notice:** Aaranya Living is a fictional sample shop. Product names, prices and photos are examples. Checkout is a demo — it saves a demo order and updates stock, but no real payment is taken and nothing is delivered.
 
-## Results / Screenshots
+## Results
 
-![Homepage](results/01-homepage-hero.png)
-![Products](results/02-products.png)
-![Cart](results/03-cart.png)
-![Checkout](results/04-checkout.png)
-![Admin panel](results/05-admin.png)
+![Homepage — hero, search and featured products](results/01-homepage-hero.png)
+
+![Products — shop grid with search, filters and sort](results/02-products.png)
+
+![Cart — quantities, totals and free-shipping progress](results/03-cart.png)
+
+![Checkout — details, delivery, payment method and order summary](results/04-checkout.png)
+
+![Admin — login, products and orders](results/05-admin.png)
 
 ## Features
 
-**Customer storefront**
-- Product catalogue with photos, prices, compare-at prices, stock and badges (9 sample products)
-- Search, category pills and Featured/price/name sorting
-- Product detail view
-- Cart with quantity controls (saved in the browser)
-- Demo checkout with Cash on delivery / UPI choice and an optional note, order confirmation with order ID
-- Free delivery over ₹999, otherwise ₹49 delivery
-- Mobile-friendly, animated design
-
-**Backend (Node.js + Express)**
-- REST APIs for products and orders
-- Orders saved to a JSON-file database; stock reduces automatically
-- Input validation on checkout and product forms
-- Customer details are only returned through the password-protected admin API
-
-**Admin panel**
-- Password login (`ADMIN_PASSWORD` environment variable)
-- Add, edit and delete products; update prices, compare-at prices, stock, featured and visibility
-- View orders with customer details and change order status (new → confirmed → packed → delivered / cancelled)
-- Simple sales dashboard: products, orders, demo revenue, low-stock count
+- Storefront: hero with search, featured products, category tiles, bestsellers, new arrivals, about and newsletter sections
+- Shop: search, category/price/availability filters, sorting, quick view, wishlist and recently viewed
+- Cart drawer with quantity controls, free-shipping progress bar (₹999 threshold) and promo codes (`WELCOME10`, `AARANYA15`)
+- Checkout with form validation, delivery options, payment method choice (UPI, card, net banking, COD), order summary, and order confirmation with order number
+- Orders saved to the backend and stock reduced automatically; order lookup by order number + phone
+- Admin panel (password-protected): login, add/edit/delete products with image URL, view orders, update order status, stats and low-stock list
+- Mobile-friendly layout with bottom navigation on small screens, dark-mode-ready design tokens, and accessibility basics (focus states, labels, skip link)
 
 ## Tech stack
 
-- Frontend: HTML, CSS, JavaScript (no framework)
-- Backend: Node.js + Express
-- Database: JSON file (`backend/data/db.json`, created from `backend/data/seed.json` on first run)
-- Photos: free-license stock photos — see `frontend/images/CREDITS.md`
+- **Frontend:** HTML, CSS and vanilla JavaScript (no build step)
+- **Backend:** Node.js + Express, serving the frontend and a small JSON API
+- **Data:** seed products in `backend/data/seed.json`, loaded on start. Note: orders and product changes are kept in memory while the server runs and reset when it restarts (suitable for a demo; a real shop would use a database).
 
 ## Run locally
 
-You need [Node.js](https://nodejs.org/) 18 or newer.
-
 ```bash
-git clone <this-repo-url>
-cd <repo-folder>
+git clone https://github.com/lakshmiabhi0469-byte/aaranya-living-shop-website.git
+cd aaranya-living-shop-website
 npm install
 npm start
 ```
-├── frontend/          # HTML, CSS, JavaScript, images
-│   ├── index.html
-│   ├── styles.css
-│   ├── app.js
-│   └── images/
-├── backend/           # Node.js + Express server and APIs
-│   ├── server.js
-│   └── data/seed.json
-├── results/           # Screenshots of homepage, products, cart, checkout, admin
-├── package.json
-└── README.md
-```bash
-ADMIN_PASSWORD=your-strong-password npm start
-```
 
-On Windows PowerShell:
-
-```powershell
-$env:ADMIN_PASSWORD="your-strong-password"; npm start
-```
-
-To reset the demo data back to the clean sample catalogue, stop the server and delete `backend/data/db.json`. It will be recreated from `backend/data/seed.json` on the next start.
-
-## Admin usage
-
-1. Click **Admin** in the top bar and login.
-2. Add or edit products with the form (image can be a local `/images/...` path or an https image URL).
-3. Place a demo order from the shop, then return to Admin to see it under **Orders** and change its status.
-
-## Deployment notes
-
-This app has a backend, so it needs a host that can run Node.js. **GitHub Pages alone cannot run the backend** — it only serves static files, so the shop APIs, orders and admin panel would not work there.
-
-Free/low-cost options to evaluate (free tiers change often, so check current limits before choosing):
-
-- **Render** — can run a Node web service from a GitHub repo; free instances may sleep when idle and the filesystem is not permanent, so JSON-file data can reset on redeploy/restart.
-- **Railway / Fly.io / similar** — Node hosting with usage-based pricing; check whether a free allowance is currently offered.
-- **A small VPS** — most control, but usually paid.
-
-Important limits of this sample setup:
-
-- The JSON-file database is fine for a demo or a very small catalogue, but a real shop should move to a proper database (for example PostgreSQL or MongoDB) so orders survive restarts and multiple instances stay in sync.
-- Always set a strong `ADMIN_PASSWORD` in the host's environment settings. Never commit a real password or `.env` file to GitHub.
-- Real payments need a payment gateway (for example Razorpay or Stripe) with the shop owner's own account and KYC. This demo intentionally takes no real payment.
-- A real shop should also add order emails/SMS, delivery rules, returns policy, privacy policy and HTTPS (most hosts provide HTTPS automatically).
+Then open http://localhost:3000
 
 ## Project structure
 
 ```
-├── server.js          # Express backend and APIs
+aaranya-living-shop-website/
+├── frontend/
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   └── images/          # product photos (see frontend/images/CREDITS.md)
+├── backend/
+│   ├── server.js        # Express server + API
+│   └── data/
+│       └── seed.json    # seed products
+├── results/             # screenshots (01-homepage-hero.png … 05-admin.png)
 ├── package.json
-├── data/
-│   └── seed.json      # Sample catalogue (db.json is created at runtime)
-└── public/
-    ├── index.html     # Storefront + admin page
-    ├── styles.css
-    ├── app.js         # Frontend logic
-    └── images/        # Product photos + CREDITS.md
+├── package-lock.json
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## Author
+## Notes
 
-Built by **Lakshmi J L**, a Computer Science and Engineering student in Bengaluru interested in web development and data analytics.
+- Products are seeded from `backend/data/seed.json` when the server starts. Orders and admin edits are held in memory, so they reset on restart. For a permanent shop, add a database (e.g. PostgreSQL or MongoDB).
+- If you add product photos, use your own or properly licensed images (see `frontend/images/CREDITS.md`).
 
-- GitHub: https://github.com/lakshmiabhi0469-byte
-- LinkedIn: https://www.linkedin.com/in/lakshmi-j-l-jl-772b44369
+## Admin login details
 
-Want a shop website like this for your business? Connect with me on LinkedIn and send a DM.
+- Admin password: `aaranya123` (change this before any real use — see `.env.example`)
+- Change the admin password with the `ADMIN_PASSWORD` environment variable.
+
+## Deployment
+
+1. Push this repository to GitHub.
+2. On Render (or Railway), create a **Web Service** from the repository.
+3. Build command: `npm install`  ·  Start command: `npm start`
+4. Set environment variables if needed: `PORT` (usually provided by the host) and `ADMIN_PASSWORD`.
+
+Note: free hosting tiers may sleep when idle, so the first load can take a few seconds.
